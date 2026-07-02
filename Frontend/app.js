@@ -228,11 +228,10 @@ async function abrirLinhaDoTempo(idAgrotoxico) {
         container.innerHTML = "";
         
         dados.forEach((mov, index) => {
-            // Formata a data bonitinha
+            // Formatação de data
             const dataObj = new Date(mov.Data_hora);
             const dataFormatada = dataObj.toLocaleString('pt-BR');
             
-            // Ícones de entidades
             const getIcone = (tipo) => {
                 if (tipo === "FABRICANTE") return "🏭";
                 if (tipo === "PRODUTOR") return "🧑‍🌾";

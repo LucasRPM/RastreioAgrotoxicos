@@ -6,15 +6,12 @@ import sqlite3
 from utilidades import formatar_cpf_cnpj
 
 
-# Caminho da pasta deste arquivo (funcoes_database.py)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Define onde o banco de dados será gerado:
-# PROJECT_ROOT pega a pasta mãe de 'Backend', que é a raiz do projeto 'Rastreio'
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 DB_PATH = os.path.join(PROJECT_ROOT + "/Backend/rastreio.db")
 
-# Dica: Se quiser salvar dentro da pasta Backend, use:
 # DB_PATH = os.path.join(BASE_DIR, "rastreio.db")
 
 
@@ -183,7 +180,7 @@ def buscar_entidade_id(id: int):
         conn.close()
 
 # ==========================================
-# BUSCA UNIVERSAL (FISCAL)
+# BUSCA UNIVERSAL
 # ==========================================
 def buscar_universal(tabela: str, campo: str, valor: str):
     """
