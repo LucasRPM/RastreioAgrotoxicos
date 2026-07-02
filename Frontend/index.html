@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Fiscal - RastreioAgro</title>
+    <!-- Fonte recomendada pela UI UX Pro Max -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">RA</div>
+                <h2>RastreioAgro</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="icon">🔍</span>
+                    Consulta
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📸</span>
+                    Câmera Leitora
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Painel do Fiscal</h1>
+                <div class="user-profile">
+                    <div class="avatar">F</div>
+                    <span>Fiscal 01</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Filtros de Busca -->
+                <div class="card search-card">
+                    <h2>Consulta Universal</h2>
+                    <p class="subtitle">Filtre dados das embalagens, entidades ou histórico de cadeia de custódia.</p>
+                    
+                    <form id="searchForm" class="search-form">
+                        <div class="form-group">
+                            <label for="entityType">Tabela / Entidade</label>
+                            <select id="entityType" required>
+                                <option value="" disabled selected>Selecione a base...</option>
+                                <option value="AGROTOXICOS">Agrotóxicos</option>
+                                <option value="ENTIDADES">Entidades da Cadeia</option>
+                                <option value="PROFISSIONAIS">Profissionais (Agrônomos)</option>
+                                <option value="RECEITAS">Receitas Agronômicas</option>
+                                <option value="MOVIMENTAÇÕES">Histórico de Movimentações</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchField">Campo de Busca</label>
+                            <select id="searchField" required disabled>
+                                <option value="" disabled selected>Aguardando Tabela...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchValue">Valor procurado</label>
+                            <input type="text" id="searchValue" placeholder="Digite para buscar..." required disabled>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="searchBtn" class="btn btn-primary" disabled>
+                                Buscar Dados
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Resultados -->
+                <div class="card results-card">
+                    <div class="results-header">
+                        <h2>Resultados</h2>
+                        <span id="resultsCount" class="badge hidden">0 encontrados</span>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div id="emptyState" class="state-message">Nenhum dado selecionado.</div>
+                        <div id="errorState" class="state-message error hidden">Erro ao buscar dados.</div>
+                        
+                        <table id="resultsTable" class="data-table hidden">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Modal Timeline -->
+    <div id="timelineModal" class="modal hidden">
+        <div class="modal-overlay" onclick="fecharLinhaDoTempo()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cadeia de Custódia (Histórico)</h2>
+                <button class="close-btn" onclick="fecharLinhaDoTempo()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="timelineContainer" class="timeline">
+                    <!-- Preenchido dinamicamente via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

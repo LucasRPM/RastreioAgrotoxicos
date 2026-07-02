@@ -1,0 +1,3 @@
+.agents/
+Backend/__pycache__/
+Backend/.env
