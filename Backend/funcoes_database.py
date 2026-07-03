@@ -109,6 +109,21 @@ def adicionar_agrotoxico(Lote: str, Status: str, Data_fabricação: str, Data_va
     finally:
         conn.close()
 
+def atualizar_agrotoxico(id: int, Lote: str, Status: str, Data_fabricação: str, Data_validade: str):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "UPDATE AGROTOXICOS SET Lote = ?, Status = ?, Data_fabricação = ?, Data_validade = ? WHERE id = ?",
+            (Lote, Status, Data_fabricação, Data_validade, id)
+        )
+        conn.commit()
+        return f"Agrotóxico atualizado com sucesso"
+    except Exception as e:
+        return f"Erro ao atualizar agrotóxico: {e}"
+    finally:
+        conn.close()
+
 def buscar_agrotoxico_id(id: int):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -129,6 +144,21 @@ def buscar_agrotoxico_id(id: int):
         return None
     except Exception as e:
         return f"Erro ao buscar agrotóxico: {e}"
+    finally:
+        conn.close()
+
+def deletar_agrotoxico(id: int):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "DELETE FROM AGROTOXICOS WHERE id = ?",
+            (id,)
+        )
+        conn.commit()
+        return "Agrotóxico deletado com sucesso"
+    except Exception as e:
+        return f"Erro ao deletar agrotóxico: {e}"
     finally:
         conn.close()
  
@@ -178,6 +208,30 @@ def buscar_entidade_id(id: int):
         return f"Erro ao buscar entidade: {e}"
     finally:
         conn.close()
+
+def atualizar_entidade(id: int, Nome: str, CPFCNPJ: str, Tipo: str):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    CPFCNPJ_limpo = "".join(c for c in CPFCNPJ if c.isdigit())
+    
+    if Tipo != "FABRICANTE" and Tipo != "DISTRIBUIDOR" and Tipo != "PRODUTOR":
+        return "Tipo de entidade inválido"
+    elif len(CPFCNPJ_limpo) not in (11, 14):
+        return "CPF ou CNPJ inválido"
+    else:
+        try:
+            cursor.execute(
+                "UPDATE ENTIDADES SET Nome = ?, CPFCNPJ = ?, Tipo = ? WHERE id = ?",
+                (Nome, CPFCNPJ_limpo, Tipo, id)
+            )
+            conn.commit()
+            return f"Entidade atualizada com sucesso"
+        except Exception as e:
+            return f"Erro ao atualizar entidade: {e}"
+        finally:
+            conn.close()
+
 
 # ==========================================
 # BUSCA UNIVERSAL
